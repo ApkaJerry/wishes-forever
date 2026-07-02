@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#ff4b91);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+text-align:center;
+padding:40px;
+max-width:900px;
+animation:fade 2s;
+z-index:2;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(50px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:75px;
+color:#fff;
+text-shadow:0 0 20px hotpink,
+0 0 40px deeppink,
+0 0 60px red;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{transform:scale(1);}
+to{transform:scale(1.05);}
+}
+
+h2{
+font-size:32px;
+margin:15px 0;
+color:#ffe;
+}
+
+p{
+font-size:20px;
+line-height:1.8;
+margin-top:25px;
+color:#f8f8f8;
+}
+
+button{
+margin-top:35px;
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:linear-gradient(45deg,#ff0080,#ff8c00);
+color:white;
+font-weight:bold;
+transition:.4s;
+box-shadow:0 0 20px hotpink;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 35px deeppink;
+}
+
+.heart{
+position:absolute;
+color:#ff5fa2;
+font-size:20px;
+animation:float 10s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0);
+}
+100%{
+transform:translateY(-120px) scale(1.5);
+}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+#message{
+margin-top:30px;
+font-size:28px;
+font-weight:bold;
+color:#fff8dc;
+display:none;
+animation:fade 2s;
+}
+
+@media(max-width:700px){
+
+h1{
+font-size:55px;
+}
+
+h2{
+font-size:24px;
+}
+
+p{
+font-size:18px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday 🎂</h1>
+
+<h2>To The Most Beautiful Soul ❤️</h2>
+
+<p>
+
+Today isn't just another day...
+
+It is the day the world became brighter because YOU were born.
+
+May every heartbeat bring you happiness.
+
+May every smile return to you a thousand times.
+
+May every dream become reality.
+
+May every tear become a reason to smile.
+
+May every prayer bring endless blessings.
+
+You deserve the purest love, the biggest success, endless laughter, perfect health, and a lifetime filled with unforgettable memories.
+
+No matter where life takes us, always remember...
+
+You are special.
+
+You are loved.
+
+You are appreciated.
+
+You are one of the greatest gifts this world has ever received.
+
+Thank you for simply existing and making life more beautiful.
+
+Happy Birthday!
+
+May this year become the best chapter of your life.
+
+I wish your smile never fades,
+your heart never breaks,
+your dreams never stop,
+and your happiness never ends.
+
+❤️✨ Happy Birthday Once Again ✨❤️
+
+</p>
+
+<button onclick="showWish()">Click for a Surprise ❤️</button>
+
+<div id="message">
+
+🌹 You are amazing.<br>
+You are precious.<br>
+You are unforgettable.<br><br>
+
+❤️ Wishing You Endless Love, Joy & Success ❤️
+
+</div>
+
+</div>
+
+<script>
+
+function showWish(){
+
+document.getElementById("message").style.display="block";
+
+launchConfetti();
+
+}
+
+for(let i=0;i<45;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(5+Math.random()*6)+"s";
+
+heart.style.fontSize=(15+Math.random()*25)+"px";
+
+heart.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(heart);
+
+}
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+function launchConfetti(){
+
+pieces=[];
+
+for(let i=0;i<250;i++){
+
+pieces.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height-canvas.height,
+r:Math.random()*8+3,
+d:Math.random()*250,
+color:`hsl(${Math.random()*360},100%,60%)`,
+tilt:Math.random()*10,
+speed:Math.random()*4+2
+
+});
+
+}
+
+animate();
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+
+ctx.beginPath();
+
+ctx.fillStyle=p.color;
+
+ctx.fillRect(p.x,p.y,p.r,p.r);
+
+p.y+=p.speed;
+
+p.x+=Math.sin(p.d);
+
+if(p.y>canvas.height){
+
+p.y=-20;
+
+}
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+window.onresize=()=>{
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+}
+
+</script>
+
+</body>
+</html>
